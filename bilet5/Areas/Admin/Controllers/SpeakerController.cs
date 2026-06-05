@@ -182,5 +182,24 @@ namespace bilet5.Areas.Admin.Controllers
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
+
+        public IActionResult Detail(int? id)
+        {
+
+            if(id == null || id < 1)
+            {
+                return BadRequest();
+            }
+            
+            Speaker speaker = _context.Speakers.FirstOrDefault(x => x.Id == id);
+
+            if (speaker == null)
+            {
+                return NotFound();
+            }
+
+            return View(speaker);
+
+        }
     }
 }
