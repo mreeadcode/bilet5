@@ -1,0 +1,27 @@
+﻿
+
+@model UpdateSpeakerVM
+
+
+<form method="post" enctype="multipart/form-data">
+    <img src="~/assets/images/@Model.Image" width="100" height="100" alt="Alternate Text" />
+    <div class="form-group">
+        <label asp-for="Name">Name</label>
+        <input asp-for="Name" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Enter email">
+        <span asp-validation-for="Name" class="alert-warning"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Designation">Designation</label>
+        <input asp-for="Designation" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Enter email">
+        <span asp-validation-for="Designation" class="alert-warning"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Photo">Photo</label>
+        <input asp-for="Photo" class="btn btn-primary" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Enter email">
+        <span asp-validation-for="Photo" class="alert-warning"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
